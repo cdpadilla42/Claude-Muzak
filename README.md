@@ -98,4 +98,4 @@ MIT License - Feel free to fork, modify, and share!
 
 ---
 
-_Now get back to coding with your personal elevator music! 🎵_
+*Now get back to coding with your personal elevator music! 🎵*
