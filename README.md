@@ -11,23 +11,40 @@ Elevator music for your Claude Code tasks! Automatically plays background music 
 - 🎯 **Zero dependencies** beyond Python standard library
 
 ### Automatic Integration with Claude Code
+
 For automatic music during all Claude Code sessions:
 
 1. **Find the full path** to your `claude_muzak.py`:
+
    ```bash
    pwd  # Copy this path
    ```
 
 2. **Add hooks** to `~/.claude/settings.json`:
+
    ```json
    {
      "hooks": {
-       "UserPromptSubmit": {
-         "command": "python3 /full/path/to/claude_muzak.py hook start"
-       },
-       "SessionEnd": {
-         "command": "python3 /full/path/to/claude_muzak.py hook stop"
-       }
+       "UserPromptSubmit": [
+         {
+           "hooks": [
+             {
+               "type": "command",
+               "command": "python3 /full/path/to/claude_muzak.py hook start"
+             }
+           ]
+         }
+       ],
+       "SessionEnd": [
+         {
+           "hooks": [
+             {
+               "type": "command",
+               "command": "python3 /full/path/to/claude_muzak.py hook stop"
+             }
+           ]
+         }
+       ]
      }
    }
    ```
@@ -59,15 +76,18 @@ For automatic music during all Claude Code sessions:
 ## 🐛 Troubleshooting
 
 **Music won't start?**
+
 - Check that `muzakfiles/` directory exists and contains audio files
 - Verify you're on macOS (required for `afplay`)
 - Try: `ls muzakfiles/` to see your audio files
 
 **ESC key not working?**
+
 - Try the Q key or Ctrl+C instead
 - The script uses raw keyboard input for maximum compatibility
 
 **Hook not working?**
+
 - Double-check the full path in your settings.json
 - Restart Claude Code after adding hooks
 - Test the command manually first
@@ -78,4 +98,4 @@ MIT License - Feel free to fork, modify, and share!
 
 ---
 
-*Now get back to coding with your personal elevator music! 🎵*
+_Now get back to coding with your personal elevator music! 🎵_
